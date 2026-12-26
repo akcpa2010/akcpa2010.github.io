@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>한국도자기페인팅협회</title>
+<style>
+/*
+  이 페이지가 될 수 있는 것 셋:
+  1) 흰 벽과 스포트라이트 아래 놓인 전시장 — 차가운 흰색, 먹색 캡션
+  2) 가마에서 막 나온 백자와 청화 안료 — 아이보리 유약면, 인주 같은 테라코타, 푸른 청화의 회청
+  3) 한지에 붓으로 쓴 협회 안내문 — 미색 한지, 먹글씨, 인주 인장
+  고른 것: 2) 백자 유약면. 바탕은 백자 아이보리(#FAF7F2), 글자는 먹(#24211E),
+  포인트는 굽는 불의 테라코타(#9E4A32)와 청화의 회청(#4B635E).
+  구획은 카드 대신 가는 먹선과 둥근 도자기 굽 모양 테두리로, 사진은 갤러리처럼 크게.
+  전시 아카이브는 전시 도록의 페이지를 넘기듯 한 줄씩, 모든 버튼은 손가락 44px 이상.
+*/
+:root{
+  --paper:#FAF7F2; --paper-2:#F1EAE0; --paper-3:#E9E1D5;
+  --ink:#24211E; --muted:#665D53; --line:rgba(36,33,30,.14); --line-strong:rgba(36,33,30,.28);
+  --terra:#9E4A32; --terra-soft:#C98063; --celadon:#4B635E; --celadon-soft:#8BA39D;
+  --white:#FFFDF9; --shadow:0 14px 34px rgba(36,33,30,.10);
+  --serif:'Hahmlet','Nanum Myeongjo',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --max:1160px; --pad:1.25rem;
+}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72;font-weight:400;letter-spacing:-.005em;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:var(--terra)}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.28;margin:0;letter-spacing:-.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+section{scroll-margin-top:118px}
+.skip{position:absolute;left:.75rem;top:-60px;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:8px;z-index:200;transition:top .15s}
+.skip:focus{top:.75rem}
+
+/* ── 머리글 ── */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;gap:.65rem;min-height:58px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);min-height:44px}
+.brand svg{width:28px;height:28px;flex:none}
+.brand b{font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap}
+.nav-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid transparent}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav{display:flex;gap:.15rem;width:max-content;padding:0 var(--pad) .4rem}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 .85rem;text-decoration:none;color:var(--ink);font-size:.93rem;font-weight:500;white-space:nowrap;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:var(--paper-2);color:var(--terra)}
+
+/* ── 첫 화면 ── */
+.hero{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);background:var(--paper)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:2.1rem var(--pad) 2rem}
+.hero-kicker{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.15rem,9.4vw,3.9rem);line-height:1.12;font-weight:700}
+.hero-tag{font-family:var(--serif);font-size:clamp(1.15rem,4.4vw,1.6rem);color:var(--celadon);margin-top:.75rem;font-weight:500}
+.hero-sub{margin-top:1rem;color:var(--muted);font-size:1.02rem;max-width:30rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.7rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:0 1.35rem;border-radius:999px;font-weight:600;font-size:.97rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .12s,background .15s,color .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--terra);color:#FFF9F4}
+.btn-primary:hover,.btn-primary:focus-visible{background:#843B26}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:var(--paper-2)}
+.btn-celadon{background:var(--celadon);color:#FFFDF8}
+.btn-celadon:hover,.btn-celadon:focus-visible{background:#3A4F4B}
+.hero-art{position:relative;margin:0;min-height:220px;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.hero-credit{position:absolute;left:.85rem;right:.85rem;bottom:.75rem;display:inline-block;width:fit-content;max-width:calc(100% - 1.7rem);font-size:.78rem;color:#FFFDF8;background:rgba(24,19,15,.72);padding:.3rem .7rem;border-radius:999px;line-height:1.45}
+
+/* ── 첫 화면 아래 사실 띠 ── */
+.facts{background:var(--ink);color:#F6F1E9}
+.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.facts-grid div{padding:1rem .5rem 1rem 0;border-top:1px solid rgba(246,241,233,.14)}
+.facts-grid div:nth-child(-n+2){border-top:0}
+.facts dt{font-size:.72rem;letter-spacing:.08em;color:#C9BFAF;margin-bottom:.12rem}
+.facts dd{margin:0;font-family:var(--serif);font-size:.98rem;line-height:1.45;font-weight:600}
+
+/* ── 섹션 공통 ── */
+.sec{padding:3.4rem 0 3.6rem;border-bottom:1px solid var(--line)}
+.sec:nth-of-type(even){background:linear-gradient(180deg,rgba(233,225,213,.35),rgba(233,225,213,0) 70%)}
+.sec-head{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.7rem}
+.sec-num{font-family:var(--serif);font-size:.86rem;color:var(--terra);letter-spacing:.08em;font-weight:600}
+.sec-head h2{font-size:clamp(1.55rem,5.8vw,2.2rem);font-weight:700}
+.sec-lead{color:var(--muted);max-width:44rem;margin-top:.35rem;font-size:1rem}
+.rule{height:1px;background:var(--line);margin:1.7rem 0}
+
+/* ── 소개 ── */
+.intro-grid{display:grid;gap:1.6rem}
+.prose p+p{margin-top:.9rem}
+.prose strong{font-weight:600}
+.privilege{margin-top:1.4rem;border-top:1px solid var(--line)}
+.privilege li{display:grid;grid-template-columns:1.9rem 1fr;gap:.2rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.privilege li span:first-child{font-family:var(--serif);color:var(--terra);font-weight:600}
+.member-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.35rem 1.25rem;box-shadow:0 6px 20px rgba(36,33,30,.05)}
+.member-card h3{font-size:1.16rem;margin-bottom:.8rem}
+.member-row{display:grid;gap:.2rem;padding:.85rem 0;border-top:1px solid var(--line)}
+.member-row:first-of-type{border-top:0;padding-top:0}
+.member-row b{font-family:var(--serif);font-size:1.02rem;color:var(--celadon)}
+.member-row span{font-size:.94rem;color:var(--muted)}
+.id-row{display:grid;gap:.35rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.id-row b{color:var(--ink);font-weight:600}
+
+/* ── 연혁 타임라인 ── */
+.tl{margin-top:1.6rem;border-left:2px solid var(--line-strong);margin-left:.5rem;padding-left:1.15rem}
+.tl li{position:relative;display:grid;grid-template-columns:4.7rem 1fr;gap:.5rem;padding:.62rem 0;font-size:.95rem;line-height:1.58}
+.tl li::before{content:"";position:absolute;left:-1.53rem;top:1.12rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--paper);border:2px solid var(--terra)}
+.tl li.hi::before{background:var(--terra)}
+.tl .yr{font-family:var(--serif);font-weight:700;color:var(--terra);font-size:.95rem;letter-spacing:.01em;white-space:nowrap}
+.tl .ev b{font-weight:600}
+.tl .ev span{color:var(--muted)}
+
+/* ── 자격증 ── */
+.cert-grid{display:grid;gap:1.2rem}
+.cert-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.2rem}
+.cert-card h3{font-size:1.12rem;margin-bottom:.7rem}
+.cert-card p,.cert-card li{font-size:.95rem}
+.cert-card li{padding:.32rem 0}
+.kv{display:grid;grid-template-columns:5.6rem 1fr;gap:.35rem .6rem;font-size:.92rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.note{font-size:.86rem;color:var(--muted);margin-top:.75rem;line-height:1.55}
+.cert-badge{display:inline-block;font-size:.76rem;font-weight:600;color:#FFF9F4;background:var(--celadon);border-radius:999px;padding:.18rem .65rem;margin-bottom:.55rem;letter-spacing:.02em}
+.steps{counter-reset:step;display:grid;gap:.85rem}
+.steps li{position:relative;padding:.95rem 1rem .95rem 3.1rem;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:.9rem;top:.92rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--terra);color:#FFF9F4;font-family:var(--serif);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-family:var(--serif);font-size:1.02rem;margin-bottom:.15rem}
+.steps span{font-size:.9rem;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.4rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.tbl td:first-child{font-weight:600}
+.course-list{display:grid;gap:.8rem;margin-top:1rem}
+.course{display:grid;grid-template-columns:4.9rem 1fr;gap:.6rem;padding:.85rem 0;border-top:1px solid var(--line);font-size:.93rem}
+.course b{font-family:var(--serif);color:var(--celadon);font-size:1rem}
+.course span{color:var(--muted)}
+
+/* 합격자 차트 */
+.stat-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem;margin-bottom:1rem}
+.stat-big{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1.1}
+.stat-big small{font-family:var(--sans);font-size:.86rem;color:var(--muted);font-weight:400;margin-left:.25rem}
+.legend{display:flex;gap:1rem;font-size:.84rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.35rem;vertical-align:baseline}
+.legend .l2 i{background:var(--terra)}
+.legend .l1 i{background:var(--celadon)}
+.chart{display:flex;align-items:flex-end;gap:4px;height:190px;padding-top:.5rem;border-bottom:1px solid var(--line-strong)}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.stack{width:100%;max-width:30px;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start}
+.stack i{display:block;width:100%}
+.stack .s2{background:var(--terra)}
+.stack .s1{background:var(--celadon)}
+.bar-y{font-size:.66rem;color:var(--muted);margin-top:.35rem;letter-spacing:-.02em;white-space:nowrap}
+.chart-note{font-size:.82rem;color:var(--muted);margin-top:.7rem}
+
+/* ── 전시 아카이브 ── */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.chip{min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line-strong);background:transparent;font-size:.93rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.chip small{font-size:.78rem;color:var(--muted);font-weight:400}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip[aria-pressed="true"] small{color:#CFC5B6}
+.chip:hover:not([aria-pressed="true"]){background:var(--paper-2)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.05rem}
+.g-card{display:flex;flex-direction:column;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;cursor:pointer;transition:transform .16s,box-shadow .16s;min-height:44px}
+.g-card:hover,.g-card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow);outline:none;border-color:var(--line-strong)}
+.g-card:focus-visible{box-shadow:0 0 0 3px rgba(158,74,50,.35),var(--shadow)}
+.g-fig{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden}
+.g-fig img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-card:hover .g-fig img{transform:scale(1.035)}
+.g-fig.contain img{object-fit:contain;padding:.55rem}
+.g-cat{position:absolute;left:.6rem;top:.6rem;font-size:.72rem;font-weight:600;color:#FFF9F4;background:rgba(36,33,30,.82);padding:.16rem .5rem;border-radius:999px;line-height:1.5}
+.g-cat.c-정기전{background:rgba(158,74,50,.92)}
+.g-cat.c-초대전{background:rgba(75,99,94,.94)}
+.g-cat.c-공모전{background:rgba(36,33,30,.86)}
+.g-body{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.g-year{font-family:var(--serif);font-size:.82rem;color:var(--terra);font-weight:600;letter-spacing:.04em}
+.g-title{font-family:var(--serif);font-size:1.03rem;font-weight:600;line-height:1.42}
+.g-meta{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:auto;padding-top:.2rem}
+.g-count{font-size:.86rem;color:var(--muted);margin-bottom:.8rem}
+
+/* ── 체험 · 공방 ── */
+.exp-grid{display:grid;gap:1.2rem}
+.exp-photos{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:start}
+.exp-photos figure{margin:0;border-radius:14px;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
+.exp-photos img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover}
+.exp-photos .tile img{object-position:50% 46%}
+.exp-photos figcaption{font-size:.78rem;color:var(--muted);padding:.5rem .65rem;line-height:1.45}
+.regions{display:grid;gap:.6rem;margin-top:1rem}
+details.region{border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}
+details.region summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:52px;padding:.7rem 1rem;cursor:pointer;font-family:var(--serif);font-size:1.02rem;font-weight:600;list-style:none}
+details.region summary::-webkit-details-marker{display:none}
+details.region summary .r-count{font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:400}
+details.region summary .plus{width:1.25rem;height:1.25rem;flex:none;position:relative;margin-left:.3rem}
+details.region summary .plus::before,details.region summary .plus::after{content:"";position:absolute;background:var(--terra);border-radius:2px;transition:transform .2s}
+details.region summary .plus::before{left:0;top:.55rem;width:1.25rem;height:2px}
+details.region summary .plus::after{left:.55rem;top:0;width:2px;height:1.25rem}
+details.region[open] summary .plus::after{transform:rotate(90deg)}
+details.region[open] summary{border-bottom:1px solid var(--line);background:var(--paper)}
+.shop-list{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;padding:.9rem 1rem 1rem;font-size:.92rem}
+.shop-list li{display:flex;gap:.35rem;flex-wrap:wrap;line-height:1.5}
+.shop-list li b{font-weight:500}
+.shop-list li span{color:var(--muted);font-size:.84rem}
+
+/* ── 공지사항 ── */
+.notice-list{border-top:1px solid var(--line-strong);margin-top:.2rem}
+.notice-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);min-height:56px;padding:.85rem .2rem;cursor:pointer}
+.notice-row .nr-main{flex:1}
+.notice-row:hover,.notice-row:focus-visible{background:var(--paper-2)}
+.nr-main{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.nr-tag{display:inline-block;width:fit-content;font-size:.72rem;font-weight:600;color:var(--terra);letter-spacing:.02em}
+.nr-title{font-family:var(--serif);font-size:1rem;font-weight:600;line-height:1.42}
+.nr-date{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.nr-arrow{color:var(--terra);font-size:1.1rem;flex:none}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.4rem}
+.channel{display:flex;align-items:center;gap:.55rem;min-height:52px;padding:.55rem .85rem;border:1px solid var(--line-strong);border-radius:14px;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:500;background:var(--white)}
+.channel:hover,.channel:focus-visible{background:var(--paper-2)}
+.channel svg{width:19px;height:19px;flex:none;color:var(--terra)}
+.channel small{display:block;font-size:.74rem;color:var(--muted);font-weight:400}
+
+/* ── 오시는 길 ── */
+.contact-grid{display:grid;gap:1.2rem}
+.contact-card{background:var(--ink);color:#F6F1E9;border-radius:20px;padding:1.5rem 1.3rem}
+.contact-card h3{font-size:1.3rem;color:#FBF6EE;margin-bottom:.9rem}
+.contact-line{display:grid;grid-template-columns:4.2rem 1fr;gap:.5rem;padding:.62rem 0;border-top:1px solid rgba(246,241,233,.16);font-size:.95rem}
+.contact-line:first-of-type{border-top:0}
+.contact-line dt{color:#C9BFAF;font-size:.84rem}
+.contact-line dd{margin:0}
+.contact-line a{display:inline-block;padding:.55rem 0;margin:-.55rem 0}
+.contact-card a{color:#F4D6C8}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.contact-card .btn-ghost{border-color:rgba(246,241,233,.4);color:#F6F1E9}
+.contact-card .btn-ghost:hover{background:rgba(246,241,233,.12)}
+.contact-card .btn-primary{background:#C98063;color:#231E19}
+.contact-card .btn-primary:hover{background:#DB9478}
+.qr-note{font-size:.84rem;color:#C9BFAF;margin-top:.85rem;line-height:1.55}
+.visit-note{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.2rem;font-size:.94rem}
+.visit-note h3{font-size:1.08rem;margin-bottom:.5rem}
+.visit-note li{padding:.4rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:5.6rem 1fr;gap:.4rem}
+.visit-note li:first-of-type{border-top:0}
+.visit-note li b{color:var(--muted);font-weight:500;font-size:.86rem}
+
+/* ── 바닥글 ── */
+.site-foot{padding:2rem 0 calc(2.2rem + env(safe-area-inset-bottom));background:var(--paper);color:var(--muted);font-size:.82rem;line-height:1.7}
+.site-foot .f-brand{font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;margin-bottom:.4rem}
+.site-foot .f-row{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+
+/* ── 모달 ── */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(22,18,14,.72);backdrop-filter:blur(3px)}
+.modal-panel{position:relative;width:100%;max-width:960px;max-height:92svh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+.modal-close{position:sticky;top:.65rem;float:right;margin:.65rem .65rem 0 0;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(250,247,242,.95);cursor:pointer;font-size:1.3rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--paper-2)}
+.m-body{padding:1rem 1.25rem 0}
+.m-fig{background:var(--paper-2);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-height:56svh}
+.m-fig img{max-height:56svh;width:auto;max-width:100%;object-fit:contain}
+.m-cat{display:inline-block;font-size:.76rem;font-weight:600;color:#FFF9F4;background:var(--terra);border-radius:999px;padding:.2rem .65rem;margin:1rem 0 .55rem}
+.m-title{font-size:clamp(1.3rem,5.2vw,1.75rem);line-height:1.32}
+.m-meta{color:var(--celadon);font-size:.9rem;font-weight:500;margin-top:.5rem}
+.m-desc{font-size:.97rem;margin-top:.8rem;color:var(--ink)}
+.m-link{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin-top:.9rem;font-size:.92rem;font-weight:600;text-decoration:none;color:var(--terra);border-bottom:1px solid rgba(158,74,50,.35)}
+.m-notice-text{font-size:.96rem;margin-top:.85rem;white-space:pre-line;line-height:1.78}
+.m-notice-text strong{font-weight:600}
+
+/* ── 넓은 화면 ── */
+@media (min-width:760px){
+  :root{--pad:2rem}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .facts-grid{grid-template-columns:repeat(4,1fr)}
+  .facts-grid div{border-top:0;border-left:1px solid rgba(246,241,233,.14);padding:1.1rem 1rem}
+  .facts-grid div:first-child{border-left:0;padding-left:0}
+  .exp-photos{grid-template-columns:1fr 1fr}
+  .channels{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:1.15fr .85fr;align-items:start}
+  .cert-grid{grid-template-columns:1.15fr .85fr;align-items:start}
+  .intro-grid{grid-template-columns:1.2fr .8fr;gap:2.4rem;align-items:start}
+  .exp-grid{grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:start}
+  .modal{align-items:center}
+  .modal-panel{border-radius:22px;max-height:90svh;margin:1.2rem}
+  .m-body{padding:1.2rem 1.8rem .4rem}
+  .bar-y{font-size:.74rem}
+}
+@media (min-width:980px){
+  html{font-size:18px}
+  .head-row{min-height:70px}
+  .header-inner{display:flex;align-items:center;gap:1.5rem}
+  .nav-scroll{overflow:visible;border-top:0;margin-left:auto}
+  .nav{padding:0;gap:.1rem}
+  .nav a{padding:0 .95rem}
+  .hero{grid-template-columns:minmax(400px,.9fr) 1.1fr;min-height:600px}
+  .hero-copy{padding:3.6rem 3rem 3.2rem 2.6rem}
+  .hero-art{aspect-ratio:auto;min-height:600px}
+  .hero-credit{left:1.2rem;bottom:1.1rem}
+  .sec{padding:5rem 0 5.2rem;scroll-margin-top:88px}
+  .gallery{grid-template-columns:repeat(4,1fr);gap:1.25rem}
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem;border-left:0;margin-left:0;padding-left:0}
+  .tl li{grid-template-columns:5.2rem 1fr;border-top:1px solid var(--line);padding:.78rem 0}
+  .tl li::before{display:none}
+  .m-fig img{max-height:58svh}
+  .m-body{padding:1.4rem 2.2rem .6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* 첫 등장만 아주 옅게 */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap header-inner">
+    <div class="head-row">
+      <a class="brand" href="#top" aria-label="한국도자기페인팅협회 맨 위로">
+        <svg viewBox="0 0 32 32" aria-hidden="true" fill="none">
+          <circle cx="16" cy="16" r="14.5" stroke="#9E4A32" stroke-width="1.6"/>
+          <path d="M10 19.5c2.6-5.4 5.2-8.2 8-8.6 1.7-.2 2.8.6 2.6 1.8-.3 1.8-3 2.8-6 3.2-2.2.3-4.4.7-4.6 3.6Z" fill="#4B635E"/>
+          <path d="M9.5 21.5c3.6-1 8-1.2 13-.4" stroke="#9E4A32" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <b>한국도자기페인팅협회</b>
+      </a>
+    </div>
+    <div class="nav-scroll" aria-label="주요 메뉴">
+      <nav class="nav">
+        <a href="#about">협회 소개</a>
+        <a href="#cert">자격증·교육</a>
+        <a href="#archive">전시 아카이브</a>
+        <a href="#experience">체험·공방</a>
+        <a href="#notice">공지사항</a>
+        <a href="#visit">오시는 길</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 01 첫 화면 -->
+  <section class="hero" id="top" aria-label="한국도자기페인팅협회 첫 화면">
+    <div class="hero-copy">
+      <p class="hero-kicker">AKCPA · 2010</p>
+      <h1>한국도자기<br>페인팅협회</h1>
+      <p class="hero-tag">흙 위에 마음을 굽다</p>
+      <p class="hero-sub">2010년부터 이어온 대구·경북 도자기페인팅의 중심.<br>배우고, 자격을 갖추고, 함께 전시합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#cert">자격증 안내</a>
+        <a class="btn btn-ghost" href="#archive">전시 아카이브</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img src="images/hero-insuk.jpg" width="1000" height="750" alt="김인숙 대표 작품 — 목화를 그린 2인 다기 세트(다관과 찻잔 두 개)" fetchpriority="high">
+      <figcaption class="hero-credit">김인숙 대표 작품 · 2인 다기 세트</figcaption>
+    </figure>
+  </section>
+
+  <!-- 사실 띠 -->
+  <div class="facts">
+    <dl class="wrap facts-grid">
+      <div><dt>창립</dt><dd>2010년</dd></div>
+      <div><dt>대표</dt><dd>김인숙</dd></div>
+      <div><dt>고유번호</dt><dd>228-80-02438</dd></div>
+      <div><dt>협회 본부</dt><dd>대구 남구 중앙대로32길 100</dd></div>
+    </dl>
+  </div>
+
+  <!-- 01 협회 소개 · 연혁 -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01 — 협회 소개</span>
+        <h2>도자기페인팅을 배우고 나누는 사람들</h2>
+        <p class="sec-lead">한국도자기페인팅협회(AKCPA · Association of Korea Ceramic-Painting Artists)는 2010년 창립한 비영리 단체입니다. 흙으로 빚어진 그릇 위에 그림을 그리는 도자기페인팅의 발전을 위해 회원 간 정보를 나누고, 전시회와 공모전, 자격 검정을 열어 왔습니다.</p>
+      </div>
+
+      <div class="intro-grid">
+        <div class="prose">
+          <p>협회는 이익을 위한 단체가 아니라 회원 상호 간의 정보 교환과 친목, 그리고 도자기페인팅의 발전을 목적으로 운영됩니다. 대구·경북을 중심으로 전국에 활동하는 1급·2급 <strong>도자기페인팅지도자</strong> 회원들이 모여 있습니다.</p>
+          <ul class="privilege" aria-label="회원 특혜">
+            <li><span>01</span><span>도자기페인팅의 발전을 위해 함께합니다.</span></li>
+            <li><span>02</span><span>협회에서 개최하는 전시회와 각종 행사 참가 자격이 주어집니다.</span></li>
+            <li><span>03</span><span>지역 자격증 준비생과 강사를 연결해 드립니다.</span></li>
+            <li><span>04</span><span>회원 상호 간 정보 교환과 다양한 활동을 함께 할 수 있습니다.</span></li>
+          </ul>
+        </div>
+
+        <aside class="member-card" aria-label="회원 구성과 협회 정보">
+          <h3>회원 안내</h3>
+          <div class="member-row">
+            <b>일반회원</b>
+            <span>2급 자격증 취득자 또는 공모전 입상자</span>
+          </div>
+          <div class="member-row">
+            <b>정회원</b>
+            <span>1급 자격증 소지자 또는 공모전 최우수·우수상 수상자</span>
+          </div>
+          <div class="id-row">
+            <span>고유번호 <b>228-80-02438</b> (2018.08.08 남대구세무서장 발급)</span>
+            <span>정관 제정 <b>2013.03.01</b></span>
+            <span>소재지 <b>대구광역시 남구 중앙대로32길 100(봉덕동)</b></span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="rule"></div>
+      <h3 style="font-size:clamp(1.25rem,4.6vw,1.6rem)">협회 연혁</h3>
+      <ul class="tl" aria-label="한국도자기페인팅협회 연혁">
+        <li class="hi"><span class="yr">2010</span><span class="ev"><b>협회 창립</b> · 9월 제1회 도자기페인팅전시회, 대덕문화전당 제2전시실</span></li>
+        <li><span class="yr">2011</span><span class="ev">9월 제2회 도자기페인팅전시회, 대덕문화전당 제2전시실</span></li>
+        <li><span class="yr">2012</span><span class="ev"><b>한국직업능력개발원 민간자격 등록(제2012-0500호)</b> · 제1회 도자기페인팅지도자 자격증 발부(2급 9명·1급 1명) · 10월 제3회 전시회, 수성페스티벌</span></li>
+        <li><span class="yr">2013</span><span class="ev"><b>3월 정관 제정</b> · 10월 제4회 도자기페인팅전시회, 대덕문화전당 제2전시실</span></li>
+        <li><span class="yr">2014</span><span class="ev">12월 제5회 도자기페인팅전시회, 대구북구문화예술회관</span></li>
+        <li><span class="yr">2015</span><span class="ev"><b>11월 제1회 도자기페인팅 공모전</b> · 12월 제6회 전시회, 대구문화예술회관 제1·2전시실</span></li>
+        <li><span class="yr">2016</span><span class="ev">10월 제2회 공모전 · 11월 제7회 전시회, 대백프라자 갤러리</span></li>
+        <li><span class="yr">2017</span><span class="ev">10월 제3회 공모전 · 11월 제8회 전시회, 대구문화예술회관 제3전시실</span></li>
+        <li><span class="yr">2018</span><span class="ev"><b>8월 고유번호증 발급</b> · 10월 제4회 공모전 · 11월 제9회 전시회, 달성문화재단 웃는얼굴아트센터</span></li>
+        <li><span class="yr">2019</span><span class="ev">10월 제5회 공모전 · 12월~2020.02 제10회 협회 초대전, 국립백두대간수목원</span></li>
+        <li><span class="yr">2020</span><span class="ev">11월 제6회 공모전 · 11.03~2021.02.28 봉화정자문화생활관 초대작가전 · 12월 제11회 전시회, 대덕문화전당</span></li>
+        <li><span class="yr">2021</span><span class="ev">10월 제7회 공모전 · 11월 제12회 전시회(공감展), 갤러리 공감</span></li>
+        <li><span class="yr">2022</span><span class="ev">4월 국제우수작가 초대전, 부산시민공원 사랑채 · 10월 제8회 공모전 · 11월 제13회 전시회(세종展), 갤러리 아페르</span></li>
+        <li><span class="yr">2023</span><span class="ev">10월 제9회 공모전 · 11.26~12.02 제14회 전시회(서울展), 갤러리 리디아</span></li>
+        <li><span class="yr">2024</span><span class="ev">10월 제10회 공모전 · 11.28~12.01 제15회 전시회(구미展), 구미 새마을파크공원 전시관</span></li>
+        <li class="hi"><span class="yr">2025</span><span class="ev"><b>12월 제16회 전국 우수 작가 초대전</b> 〈도자기에 머문 색, 예술이 되다〉, 석암갤러리 · 참여작가 28명</span></li>
+        <li class="hi"><span class="yr">2026</span><span class="ev">8월 도자기페인팅 아트 6인전 〈그릇 위에 피어 난 즐거운 상상〉, 배나무샘골 마을역사관 · <b>12월 제17회 정기전, 서울 인사동 갤러리은</b> · 참여작가 25명</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 자격증 · 교육 -->
+  <section class="sec" id="cert">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02 — 자격증 · 교육</span>
+        <h2>도자기페인팅지도자 자격증</h2>
+        <p class="sec-lead">한국직업능력개발원에 등록된 민간자격(제2012-0500호)입니다. 2급은 1차 도안심사와 2차 실기시험으로, 1급은 2급 취득 후 1차 도안심사와 2차 실기시험으로 취득합니다. 공방에서 수강하지 않아도 응시할 수 있습니다.</p>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <span class="cert-badge">자격 정보</span>
+          <dl class="kv">
+            <dt>자격명</dt><dd>도자기페인팅지도자 (도자기페인팅, ceramics painting)</dd>
+            <dt>종류</dt><dd>등록(비공인) 민간자격 — 한국직업능력개발원</dd>
+            <dt>등록번호</dt><dd>제2012-0500호</dd>
+            <dt>발급기관</dt><dd>그림그린도자기 &amp; 한국도자기페인팅협회</dd>
+            <dt>주무부처</dt><dd>문화체육관광부</dd>
+            <dt>검정시기</dt><dd>2차 실기시험 — 매년 3월·9월 둘째 주 토요일 14시</dd>
+          </dl>
+          <p class="note">※ 이 자격은 자격기본법에 따라 등록한 민간자격으로, 국가로부터 인정받은 공인자격이 아닙니다.</p>
+        </div>
+
+        <div class="cert-card">
+          <span class="cert-badge" style="background:var(--terra)">검정 일정</span>
+          <ol class="steps">
+            <li><b>1차 도안심사</b><span>매년 2월·8월 접수 · 택배 또는 방문<br>2급 — 5도안 작품 / 1급 — 5세트 작품</span></li>
+            <li><b>2차 실기시험</b><span>매년 3월·9월 둘째 주 토요일 14시 · 1작품<br>실기 주제는 2주 전 개별 통보</span></li>
+            <li><b>자격증 발부</b><span>한국직업능력개발원 등록 자격증 발급<br>실기 4시간 · 100점 만점에 80점 이상 합격</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+      <div class="cert-grid">
+        <div>
+          <h3 style="font-size:1.22rem;margin-bottom:.3rem">등급별 응시 안내</h3>
+          <table class="tbl">
+            <thead>
+              <tr><th>등급</th><th>1차 도안심사</th><th>2차 실기시험</th><th>응시자격</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2급</td><td>5도안 작품</td><td>1작품</td><td>누구나</td></tr>
+              <tr><td>1급</td><td>5세트 작품</td><td>1작품</td><td>2급 자격증 소지자</td></tr>
+            </tbody>
+          </table>
+          <p class="note">두 등급 모두 1차는 택배 또는 방문 접수, 2차는 지정 실기장 또는 완성품 택배로 접수합니다.</p>
+        </div>
+        <div class="cert-card">
+          <h3>응시료 · 환불 (2026년 안내 기준)</h3>
+          <dl class="kv">
+            <dt>1차 심사</dt><dd>50,000원</dd>
+            <dt>2차 실기</dt><dd>120,000원</dd>
+            <dt>환불</dt><dd>접수 마감 전까지 100% 환불, 검정 당일 취소 시 30% 공제 후 환불</dd>
+          </dl>
+          <p class="note">※ 비용·일정은 변경될 수 있으니 접수 전 협회(053-475-9898)로 확인해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="rule"></div>
+      <h3 style="font-size:1.22rem;margin-bottom:.3rem">교육 과정</h3>
+      <div class="course-list">
+        <div class="course"><b>1일체험</b><span>개인체험 — 초벌기물 선택 + 소성비(예약 필수) / 단체체험 — 소성비 + 체험비</span></div>
+        <div class="course"><b>취미반</b><span>월·화·목·금 오전 10시~오후 5시 시간 선택 · 1개월 5작품 (예약 필수)</span></div>
+        <div class="course"><b>수료증반</b><span>단기 과정, 포트폴리오 작성, 총 10도안 작품 수료 — 예고·미대 지망생, 유아·방과후 선생님</span></div>
+        <div class="course"><b>자격증반</b><span>초급·중급·고급 과정 + 2급 자격증 준비, 총 30도안 작품 완성 — 방과후·복지관·동아리 수업</span></div>
+        <div class="course"><b>창업반</b><span>2급 자격증 소지자를 위한 1급 자격증 준비 — 유약, 가마소성, 수업자료, 창업 준비</span></div>
+      </div>
+      <p class="note">※ 수강 가능 시간: 월·화·목·금 오전 10시~오후 5시 (단체체험은 시간 조절 가능). 교통이 불편하시면 가까운 공방·강사와 연결해 드립니다.</p>
+
+      <div class="rule"></div>
+      <h3 style="font-size:1.22rem;margin-bottom:.25rem">도자기페인팅 수료증 과정</h3>
+      <p class="sec-lead" style="margin-bottom:.9rem">1회 1작품, 총 10회 단기 과정입니다. 도자기에 연필로 그림을 그리고 특수 물감으로 색칠하며, 10작품을 완성하면 수료증을 발급합니다. 완성작은 본인이 소장하고, 입학사정관제 포트폴리오로도 쓸 수 있습니다.</p>
+
+      <div class="rule"></div>
+      <h3 style="font-size:1.22rem;margin-bottom:.25rem">자격증 취득 현황 (2012~2025)</h3>
+      <div class="stat-top">
+        <p class="stat-big">579<small>명 누계</small></p>
+        <div class="legend">
+          <span class="l2"><i></i>2급 421명</span>
+          <span class="l1"><i></i>1급 158명</span>
+        </div>
+      </div>
+      <div class="chart" role="img" aria-label="연도별 도자기페인팅지도자 자격증 취득 현황. 2012년 2급 9명 1급 1명, 2013년 7명 6명, 2014년 17명 9명, 2015년 17명 14명, 2016년 9명 3명, 2017년 19명 9명, 2018년 31명 8명, 2019년 42명 17명, 2020년 22명 11명, 2021년 38명 18명, 2022년 46명 13명, 2023년 46명 16명, 2024년 51명 13명, 2025년 67명 20명.">
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:10.3%"></i><i class="s1" style="height:1.1%"></i></div><span class="bar-y">'12</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:8.0%"></i><i class="s1" style="height:6.9%"></i></div><span class="bar-y">'13</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:19.5%"></i><i class="s1" style="height:10.3%"></i></div><span class="bar-y">'14</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:19.5%"></i><i class="s1" style="height:16.1%"></i></div><span class="bar-y">'15</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:10.3%"></i><i class="s1" style="height:3.4%"></i></div><span class="bar-y">'16</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:21.8%"></i><i class="s1" style="height:10.3%"></i></div><span class="bar-y">'17</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:35.6%"></i><i class="s1" style="height:9.2%"></i></div><span class="bar-y">'18</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:48.3%"></i><i class="s1" style="height:19.5%"></i></div><span class="bar-y">'19</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:25.3%"></i><i class="s1" style="height:12.6%"></i></div><span class="bar-y">'20</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:43.7%"></i><i class="s1" style="height:20.7%"></i></div><span class="bar-y">'21</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:52.9%"></i><i class="s1" style="height:14.9%"></i></div><span class="bar-y">'22</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:52.9%"></i><i class="s1" style="height:18.4%"></i></div><span class="bar-y">'23</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:58.6%"></i><i class="s1" style="height:14.9%"></i></div><span class="bar-y">'24</span></div>
+        <div class="bar-col"><div class="stack"><i class="s2" style="height:77.0%"></i><i class="s1" style="height:23.0%"></i></div><span class="bar-y">'25</span></div>
+      </div>
+      <p class="chart-note">자료: 협회 연혁의 연도별 자격증 발부 현황(2012~2025) · 한국직업능력개발원 민간자격 등록 제2012-0500호 · 가장 최근인 2025년에는 2급 67명, 1급 20명이 취득했습니다.</p>
+    </div>
+  </section>
+
+  <!-- 03 전시 아카이브 -->
+  <section class="sec" id="archive">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03 — 전시 아카이브</span>
+        <h2>전시로 남긴 시간들</h2>
+        <p class="sec-lead">2010년 제1회 전시회부터 2026년 제17회 정기전까지, 협회가 열어 온 정기전·초대전·공모전을 사진으로 모았습니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="전시 분류">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 <small>16</small></button>
+        <button type="button" class="chip" data-filter="정기전" aria-pressed="false">정기전 <small>10</small></button>
+        <button type="button" class="chip" data-filter="초대전" aria-pressed="false">초대전 <small>4</small></button>
+        <button type="button" class="chip" data-filter="공모전" aria-pressed="false">공모전 <small>2</small></button>
+      </div>
+      <p class="g-count" id="galleryCount" aria-live="polite">16점의 전시 기록</p>
+
+      <div class="gallery" id="gallery">
+        <button type="button" class="g-card" data-cat="정기전" data-year="2026" data-title="제17회 정기전 — 붓끝에 머문 도자기" data-meta="2026.12.02–12.07 · 서울 인사동 갤러리은 2층 · 작가 25명" data-desc="협회 현수막 아래로 25명 작가의 작품을 테이블마다 진열한 제17회 정기전 전시장입니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/150" data-img="images/ex17-hall.jpg">
+          <div class="g-fig"><img src="images/ex17-hall.jpg" width="1000" height="750" alt="제17회 정기전 전시장 — 협회 현수막과 작품이 놓인 테이블" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2026</span><span class="g-title">제17회 정기전 — 붓끝에 머문 도자기</span><span class="g-meta">서울 인사동 갤러리은 · 작가 25명</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="초대전" data-year="2026" data-title="도자기페인팅 아트 6인전 — 그릇 위에 피어 난 즐거운 상상" data-meta="2026.08.24–09.11 · 배나무샘골 마을역사관 · 작가 6명" data-desc="대구시 남구 지역예술창작활성화 지원사업으로 열린 협회 주최 전시입니다. 김인숙·조영미·문현자·정미라·이애숙·박은경 작가가 참여했습니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/149" data-img="images/art6-2026.jpg">
+          <div class="g-fig"><img src="images/art6-2026.jpg" width="1000" height="750" alt="아트 6인전 전시장 — 매화와 난을 그린 접시와 다기" loading="lazy"><span class="g-cat c-초대전">초대전</span></div>
+          <div class="g-body"><span class="g-year">2026</span><span class="g-title">아트 6인전 — 그릇 위에 피어 난 즐거운 상상</span><span class="g-meta">배나무샘골 마을역사관 · 6명</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2026" data-title="제17회 정기전 출품작 — 청화백자" data-meta="2026.12 · 서울 인사동 갤러리은" data-desc="푸른 청화 안료로 접시와 다기를 장식한 제17회 정기전 출품작입니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/150" data-img="images/ex17-blue.jpg">
+          <div class="g-fig"><img src="images/ex17-blue.jpg" width="1000" height="750" alt="청화 안료로 장식한 접시와 다기" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2026</span><span class="g-title">제17회 정기전 출품작 — 청화백자</span><span class="g-meta">서울 인사동 갤러리은</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2025" data-title="제16회 전국 우수 작가 초대전 — 도자기에 머문 색, 예술이 되다" data-meta="2025.12.02–12.07 · 석암갤러리(대구예술대학교 평생교육관) · 28명" data-desc="2025년 12월 석암갤러리에서 열린 제16회 전시 포스터입니다. 전국 우수 작가 28명이 참여했습니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/59" data-img="images/poster-16.jpg">
+          <div class="g-fig contain"><img src="images/poster-16.jpg" width="487" height="685" alt="제16회 전국 우수 작가 초대전 포스터 — 도자기에 머문 색, 예술이 되다" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2025</span><span class="g-title">제16회 전국 우수 작가 초대전 — 도자기에 머문 색, 예술이 되다</span><span class="g-meta">석암갤러리 · 28명</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2024" data-title="제15회 구미展 — 초대작과 공모작" data-meta="2024.11.28–12.01 · 구미 새마을파크공원 전시관" data-desc="제15회 초대작가전과 제10회 공모전 입상작을 함께 선보인 전시장입니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/58" data-img="images/ex15-gumi.jpg">
+          <div class="g-fig"><img src="images/ex15-gumi.jpg" width="1000" height="668" alt="제15회 구미展 전시장 — 공모전 수상작이 진열된 전시대" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2024</span><span class="g-title">제15회 구미展 — 초대작과 공모작</span><span class="g-meta">구미 새마을파크공원 전시관</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="공모전" data-year="2024" data-title="제10회 도자기페인팅 공모전 입상작" data-meta="2024.11 · 구미 새마을테마공원 1층 전시실" data-desc="제10회 공모전 입상작입니다. 시상식은 11월 27일, 전시는 11월 28일부터 12월 1일까지 열렸습니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/57" data-img="images/contest10-2024.jpg">
+          <div class="g-fig"><img src="images/contest10-2024.jpg" width="1000" height="758" alt="잉어와 연꽃을 그린 접시와 그릇 세트 — 공모전 입상작" loading="lazy"><span class="g-cat c-공모전">공모전</span></div>
+          <div class="g-body"><span class="g-year">2024</span><span class="g-title">제10회 도자기페인팅 공모전 입상작</span><span class="g-meta">구미 새마을테마공원 전시실</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2023" data-title="제14회 서울展 — 초대작과 공모작" data-meta="2023.11.26–12.02 · 갤러리 리디아(서울 양천구)" data-desc="청화 접시와 다기, 꽃 접시가 어우러진 제14회 서울展 전시대입니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/52" data-img="images/ex14-seoul.jpg">
+          <div class="g-fig"><img src="images/ex14-seoul.jpg" width="1000" height="750" alt="제14회 서울展 전시대 — 청화 접시와 다기" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2023</span><span class="g-title">제14회 서울展 — 초대작과 공모작</span><span class="g-meta">갤러리 리디아 · 서울</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2022" data-title="제13회 세종展 — 초대작과 공모작" data-meta="2022.11.30–12.03 · 갤러리 아페르(세종)" data-desc="제13회 협회 회원 초대작 18점과 제8회 공모작 24점을 선보였습니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/45" data-img="images/ex13-sejong.jpg">
+          <div class="g-fig"><img src="images/ex13-sejong.jpg" width="720" height="540" alt="제13회 세종展 — 꽃을 그린 접시와 다기, 화병" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2022</span><span class="g-title">제13회 세종展 — 초대작과 공모작</span><span class="g-meta">갤러리 아페르 · 세종</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2022" data-title="제13회 세종展 출품작 — 호랑이 다기" data-meta="2022.11 · 갤러리 아페르(세종)" data-desc="호랑이 그림을 담은 항아리와 다기 세트입니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/45" data-img="images/ex13-tiger.jpg">
+          <div class="g-fig"><img src="images/ex13-tiger.jpg" width="720" height="540" alt="호랑이를 그린 항아리와 다기 세트" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2022</span><span class="g-title">제13회 세종展 출품작 — 호랑이 다기</span><span class="g-meta">갤러리 아페르 · 세종</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="초대전" data-year="2022" data-title="국제우수작가 초대전 — 협회 정회원 13인" data-meta="2022.04 · 부산시민공원 사랑채" data-desc="국제우수작가 초대전에 협회 정회원 13인의 작품을 전시했습니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/140" data-img="images/intl-2022.jpg">
+          <div class="g-fig"><img src="images/intl-2022.jpg" width="720" height="540" alt="꽃을 그린 접시와 반상기 — 국제우수작가 초대전 출품작" loading="lazy"><span class="g-cat c-초대전">초대전</span></div>
+          <div class="g-body"><span class="g-year">2022</span><span class="g-title">국제우수작가 초대전 — 정회원 13인</span><span class="g-meta">부산시민공원 사랑채</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2021" data-title="제12회 공감展 — 초대작과 공모전 입상작" data-meta="2021.11.17–11.20 · 갤러리 공감(대구 달서구)" data-desc="초대작 14명과 공모전 입상작 21명의 작품을 전시했습니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/31" data-img="images/ex12-gonggam.jpg">
+          <div class="g-fig"><img src="images/ex12-gonggam.jpg" width="720" height="540" alt="제12회 공감展 — 라일락을 그린 접시와 다기 세트" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2021</span><span class="g-title">제12회 공감展 — 초대작과 공모전 입상작</span><span class="g-meta">갤러리 공감 · 대구</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2021" data-title="제12회 공감展 도록" data-meta="2021.11 · 갤러리 공감(대구 달서구)" data-desc="제12회 전시 도록과 작품집입니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/31" data-img="images/ex12-book.jpg">
+          <div class="g-fig"><img src="images/ex12-book.jpg" width="720" height="540" alt="제12회 공감展 도록 표지" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2021</span><span class="g-title">제12회 공감展 도록</span><span class="g-meta">갤러리 공감 · 대구</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="정기전" data-year="2020" data-title="제11회 한국도자기페인팅展 — 초대작과 공모작" data-meta="2020.12.21–12.24 · 대덕문화전당 제2전시실" data-desc="공모전 작품 13점과 초대작 13점을 선보인 전시의 포스터입니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/33" data-img="images/poster-11.jpg">
+          <div class="g-fig contain"><img src="images/poster-11.jpg" width="528" height="745" alt="제11회 한국도자기페인팅展 포스터" loading="lazy"><span class="g-cat c-정기전">정기전</span></div>
+          <div class="g-body"><span class="g-year">2020</span><span class="g-title">제11회 한국도자기페인팅展 — 초대작과 공모작</span><span class="g-meta">대덕문화전당 제2전시실</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="공모전" data-year="2020" data-title="제6회 도자기페인팅 공모전 심사" data-meta="2020.11" data-desc="응모작과 작품 설명서를 심사한 제6회 공모전 심사 현장입니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/127" data-img="images/contest6-2020.jpg">
+          <div class="g-fig"><img src="images/contest6-2020.jpg" width="720" height="720" alt="제6회 공모전 심사 — 출품작 접시와 작품 설명서" loading="lazy"><span class="g-cat c-공모전">공모전</span></div>
+          <div class="g-body"><span class="g-year">2020</span><span class="g-title">제6회 도자기페인팅 공모전 심사</span><span class="g-meta">2020.11</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="초대전" data-year="2020" data-title="봉화정자문화생활관 초대작가전" data-meta="2020.11.03–2021.02.28 · 봉화 정자문화생활관 누정전시관 1층" data-desc="협회 12인 작가의 작품을 모은 초대전입니다." data-link="https://cafe.daum.net/paintingdeco/D8Zv/126" data-img="images/bonghwa-2020.jpg">
+          <div class="g-fig"><img src="images/bonghwa-2020.jpg" width="720" height="720" alt="봉화정자문화생활관 초대작가전 — 청화 다기와 호랑이 접시" loading="lazy"><span class="g-cat c-초대전">초대전</span></div>
+          <div class="g-body"><span class="g-year">2020</span><span class="g-title">봉화정자문화생활관 초대작가전</span><span class="g-meta">봉화 정자문화생활관 · 12인</span></div>
+        </button>
+
+        <button type="button" class="g-card" data-cat="초대전" data-year="2019" data-title="제10회 협회 초대전 — 국립백두대간수목원 ‘호랑이’" data-meta="2019.12.03–2020.02.02 · 봉화 백두대간수목원 전시실" data-desc="국립백두대간수목원의 초대로 ‘호랑이’를 주제로 꾸민 전시입니다. 제5회 공모전과 함께 열렸습니다." data-link="https://cafe.daum.net/paintingdeco/FLiu/30" data-img="images/baekdu-2019.jpg">
+          <div class="g-fig"><img src="images/baekdu-2019.jpg" width="720" height="720" alt="국립백두대간수목원 초대전 — 호랑이를 그린 접시와 다기" loading="lazy"><span class="g-cat c-초대전">초대전</span></div>
+          <div class="g-body"><span class="g-year">2019</span><span class="g-title">제10회 협회 초대전 — 국립백두대간수목원 ‘호랑이’</span><span class="g-meta">봉화 백두대간수목원</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 단체체험 · 정회원 공방 -->
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04 — 단체체험 · 정회원 공방</span>
+        <h2>함께 그리는 하루, 전국의 회원 공방</h2>
+        <p class="sec-lead">유치부부터 성인까지 누구나 참여할 수 있는 단체체험 프로그램과, 전국에서 활동하는 정회원 공방을 안내합니다.</p>
+      </div>
+
+      <div class="exp-grid">
+        <div>
+          <div class="exp-photos">
+            <figure>
+              <img src="images/cheonghwa-bowl.jpg" width="720" height="540" alt="청화 안료로 꽃과 덩굴을 그린 밥공기" loading="lazy">
+              <figcaption>청화 밥공기 만들기 — 성인 체험 프로그램</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="images/tile-mural.jpg" width="720" height="960" alt="모둠별로 색칠해 완성하는 타일벽화" loading="lazy">
+              <figcaption>마을공동체 타일벽화 체험 — 모둠별로 칸칸이 색칠해 완성</figcaption>
+            </figure>
+          </div>
+          <div class="course-list" style="margin-top:1.1rem">
+            <div class="course"><b>머그컵 체험</b><span>기본색이 있는 머그컵에 특수 종이로 그림을 옮기는 체험 — 완성품을 바로 가져갑니다.</span></div>
+            <div class="course"><b>초벌 도자기</b><span>머그·접시·그릇·장식품 등 초벌 도자기에 스케치하고 도자기물감으로 채색 — 고온 소성 후 완성됩니다.</span></div>
+            <div class="course"><b>비대면 체험</b><span>체험 키트를 보내 드려 담당 선생님이 직접 수업할 수 있습니다.</span></div>
+          </div>
+          <p class="note">체험비: 개당 1만원~5만원 (부가세 별도, 2026년 안내 기준) · 대상: 유치부·초등부·중·고등부·대학생·성인<br>수업 방법: ① 강사 출강(강사료 별도) ② 공방 체험(1~40명) ③ 비대면 수업 · 공공기관은 견적서·사업자등록증·세금계산서 발부 가능 · 전국 출강은 가까운 지역 자격증 강사님과 연결해 드립니다.</p>
+          <div class="hero-cta" style="margin-top:1.1rem">
+            <a class="btn btn-celadon" href="tel:0534759898">단체체험 예약 053-475-9898</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.2rem;margin-bottom:.25rem">정회원 공방</h3>
+          <p class="note" style="margin-top:.2rem">2022년 9월 공개 명단 기준입니다. 개업·폐업 등으로 달라질 수 있으니 최신 정보는 협회로 문의해 주세요.</p>
+          <div class="regions">
+            <details class="region">
+              <summary><span>서울 <span class="r-count">6곳</span></span><span class="plus" aria-hidden="true"></span></summary>
+              <ul class="shop-list">
+                <li><b>애플당당스튜디오</b><span>양천구</span></li>
+                <li><b>그림도자기AeRi</b><span>노원구</span></li>
+                <li><b>핸디스공방</b><span>성북구</span></li>
+                <li><b>도자기그림</b><span>강서구</span></li>
+                <li><b>그림그린그릇 더빛나요</b><span>영등포구</span></li>
+                <li><b>마티스의 노랑고양이</b><span>강서구</span></li>
+              </ul>
+            </details>
+            <details class="region">
+              <summary><span>경기도 <span class="r-count">12곳</span></span><span class="plus" aria-hidden="true"></span></summary>
+              <ul class="shop-list">
+                <li><b>단우아공방</b><span>용인</span></li>
+                <li><b>도예공간 엘</b><span>평택</span></li>
+                <li><b>자기야도자기공방</b><span>성남</span></li>
+                <li><b>행복공작소 마욜</b><span>수원</span></li>
+                <li><b>마녀의 찬장</b><span>화성</span></li>
+                <li><b>봄엔그리다</b><span>시흥</span></li>
+                <li><b>작은손큰그림</b><span>남양주</span></li>
+                <li><b>뜰안공방</b><span>인천</span></li>
+                <li><b>씨엔에스공방</b><span>안양</span></li>
+                <li><b>점말촌도예</b><span>여주</span></li>
+                <li><b>늘가공방</b><span>안양</span></li>
+                <li><b>아연공방</b><span>오산</span></li>
+              </ul>
+            </details>
+            <details class="region">
+              <summary><span>경남·경북 <span class="r-count">12곳</span></span><span class="plus" aria-hidden="true"></span></summary>
+              <ul class="shop-list">
+                <li><b>꿈꾸는도자기</b><span>거창</span></li>
+                <li><b>도자기그리는풍경</b><span>밀양</span></li>
+                <li><b>최승희도예아트흙</b><span>울진</span></li>
+                <li><b>윤도예공방</b><span>울산</span></li>
+                <li><b>수아뜨리에카페</b><span>밀양</span></li>
+                <li><b>도자기에그리다</b><span>경산</span></li>
+                <li><b>도윤공방</b><span>영주</span></li>
+                <li><b>그림in도자기</b><span>구미</span></li>
+                <li><b>위드클래스구미</b><span>구미</span></li>
+                <li><b>The채움</b><span>대구</span></li>
+                <li><b>감성연구소</b><span>대구</span></li>
+                <li><b>그림그린도자기</b><span>대구</span></li>
+              </ul>
+            </details>
+            <details class="region">
+              <summary><span>기타 지역 <span class="r-count">4곳</span></span><span class="plus" aria-hidden="true"></span></summary>
+              <ul class="shop-list">
+                <li><b>ceramicpainter IL</b><span>세종</span></li>
+                <li><b>행복한도자기</b><span>여수</span></li>
+                <li><b>인스아트</b><span>예산</span></li>
+                <li><b>영토공방</b><span>영월</span></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 공지사항 · 자료 -->
+  <section class="sec" id="notice">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05 — 공지사항 · 자료</span>
+        <h2>협회 소식과 안내</h2>
+        <p class="sec-lead">다음카페에 올라 있는 주요 공지를 옮겨 왔습니다. 항목을 누르면 내용을 볼 수 있고, 원문 링크로 카페의 전체 글을 보실 수 있습니다.</p>
+      </div>
+
+      <div class="notice-list" id="noticeList">
+        <button type="button" class="notice-row" data-title="[공지] 자격증 안내 (2026년) — 도자기페인팅지도자" data-date="2026년 갱신" data-tag="자격증" data-link="https://cafe.daum.net/paintingdeco/Eh6j/14"
+          data-body="한국직업능력개발원 민간자격 등록 제2012-0500호&#10;- 1차 도안심사: 매년 2월·8월, 택배 접수&#10;- 2차 실기시험: 매년 3월·9월 둘째 주 토요일 14시&#10;&#10;2급 — 1차 5도안 작품, 2차 실기 1작품&#10;1급 — 1차 5세트 작품, 2차 실기 1작품&#10;&#10;- 응시료: 1차 도안심사 5만원 / 2차 실기 12만원 (2026년 안내 기준)&#10;- 환불: 접수 마감 전까지 100% 환불, 검정 당일 취소 시 30% 공제 후 환불&#10;- 접수·문의: 053-475-9898&#10;&#10;※ 자격기본법에 따라 등록한 민간자격으로, 국가로부터 인정받은 공인자격이 아닙니다.">
+          <span class="nr-main"><span class="nr-tag">자격증</span><span class="nr-title">[공지] 자격증 안내 (2026년) — 도자기페인팅지도자</span></span>
+          <span class="nr-date">2026년 갱신</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="[공지] 단체체험 안내 (2026년)" data-date="2026년 갱신" data-tag="단체체험" data-link="https://cafe.daum.net/paintingdeco/DYEF/11"
+          data-body="대상: 유치부·초등부·중·고등부·대학생·성인 누구나&#10;&#10;· 머그컵 체험 — 특수 종이에 그린 그림을 머그컵에 옮기는 체험. 완성품을 바로 가져갑니다.&#10;· 초벌 도자기 체험 — 초벌 도자기에 스케치하고 도자기물감으로 채색. 고온 소성 후 완성됩니다. 체험비 개당 1만원~5만원(부가세 별도).&#10;· 비대면 체험 — 체험 키트를 제공합니다.&#10;&#10;수업 방법: ① 강사 출강(강사료 별도) ② 공방 체험(1~40명) ③ 비대면 수업&#10;공공기관 단체체험: 견적서·사업자등록증·세금계산서 발부 가능&#10;예약·문의: 053-475-9898&#10;체험장: 대구광역시 남구 중앙대로32길 100 (봉덕동, 남구청 부근)">
+          <span class="nr-main"><span class="nr-tag">단체체험</span><span class="nr-title">[공지] 단체체험 안내 (2026년)</span></span>
+          <span class="nr-date">2026년 갱신</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="[공지] 수강생 모집 안내 (2026년)" data-date="2026년 갱신" data-tag="교육" data-link="https://cafe.daum.net/paintingdeco/Cc3G/30"
+          data-body="· 1일체험 — 개인체험: 초벌기물 선택 + 소성비(예약 필수) / 단체체험: 소성비 + 체험비&#10;· 취미반 — 월·화·목·금 오전 10시~오후 5시 시간 선택, 1개월 5작품(예약 필수)&#10;· 수료증반 — 단기 코스, 포트폴리오 작성, 총 10도안 작품 수료 (예고·미대 지망생, 유아 관련 교육 선생님)&#10;· 자격증반 — 초급·중급·고급 과정 + 2급 준비, 총 30도안 작품 완성 (방과후·복지관·동아리 수업)&#10;· 창업반 — 2급 소지자를 위한 1급 자격증 준비. 유약, 가마소성, 수업자료, 창업 준비&#10;&#10;* 수강 가능 시간: 월·화·목·금 오전 10시~오후 5시 (단체체험은 시간 조절 가능)&#10;* 교통이 불편하신 분은 가까운 공방과 연결해 드립니다.&#10;문의: 053-475-9898">
+          <span class="nr-main"><span class="nr-tag">교육</span><span class="nr-title">[공지] 수강생 모집 안내 (2026년)</span></span>
+          <span class="nr-date">2026년 갱신</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="[공지] 한국도자기페인팅협회 소개 및 가입 안내" data-date="상시" data-tag="협회" data-link="https://cafe.daum.net/paintingdeco/EkEv/5"
+          data-body="한국도자기페인팅협회는 이익 창출을 위한 단체가 아니라 회원 상호 간 정보 교환과 친목, 도자기페인팅의 발전을 위해 운영됩니다.&#10;&#10;회원 특혜&#10;① 도자기페인팅의 발전을 위해 함께 합니다.&#10;② 협회에서 개최하는 전시회나 각종 행사 참가 자격이 주어집니다.&#10;③ 지역 자격증 준비생과 연결하여 강의할 수 있게 도와드립니다.&#10;④ 회원 상호 간 정보 교환과 다양한 활동을 할 수 있습니다.&#10;&#10;가입 구분&#10;· 일반회원 — 2급 자격증 취득자 또는 공모전 입상자&#10;· 정회원 — 1급 자격증 소지자 또는 공모전 최우수·우수상 수상자&#10;&#10;문의: 협회 본부 053-475-9898">
+          <span class="nr-main"><span class="nr-tag">협회</span><span class="nr-title">[공지] 한국도자기페인팅협회 소개 및 가입 안내</span></span>
+          <span class="nr-date">상시</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="도자기페인팅 자격증 합격자 등록 현황 (한국직업능력개발원, 2012~2025)" data-date="2026" data-tag="자료" data-link="https://cafe.daum.net/paintingdeco/EkEv/17"
+          data-body="한국직업능력개발원 민간자격정보서비스에 등록된 ‘도자기페인팅지도자’(등록번호 제2012-0500호)의 2012년~2025년 자격취득 현황입니다.&#10;&#10;협회 연혁의 연도별 자격증 발부 현황을 합하면 2012~2025년 누계 2급 421명, 1급 158명(합계 579명)입니다. 2025년에는 2급 67명, 1급 20명이 취득했습니다.&#10;&#10;자격취득현황은 자격발급기관이 작성·입력한 것으로, 사정에 따라 실제 수치와 차이가 있을 수 있습니다.">
+          <span class="nr-main"><span class="nr-tag">자료</span><span class="nr-title">도자기페인팅 자격증 합격자 등록 현황 (2012~2025)</span></span>
+          <span class="nr-date">2026</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="한국도자기페인팅협회 연혁 (2010~2025)" data-date="2025" data-tag="자료" data-link="https://cafe.daum.net/paintingdeco/EkEv/16"
+          data-body="■ 전시회 및 공모전&#10;2010년 제1회 도자기페인팅전시회(대덕문화전당)를 시작으로 매년 전시회와 공모전을 열어 왔습니다.&#10;2025년 12월에는 제16회 전국 우수 작가 초대전 〈도자기에 머문 색, 예술이 되다〉를 석암갤러리에서 열었습니다.&#10;&#10;■ 교육&#10;2012년 제1회 도자기페인팅지도자 자격증 발부를 시작으로 매년 3월·9월 2회 자격증을 발부하고 있습니다. 2025년에는 2급 67명, 1급 20명이 취득했습니다.&#10;&#10;자세한 연도별 기록은 위 타임라인을 참고하세요.">
+          <span class="nr-main"><span class="nr-tag">자료</span><span class="nr-title">한국도자기페인팅협회 연혁 (2010~2025)</span></span>
+          <span class="nr-date">2025</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="notice-row" data-title="도자기페인팅 수료증 과정 안내 (단기완성 10회)" data-date="자료" data-tag="교육" data-link="https://cafe.daum.net/paintingdeco/ElXR/1"
+          data-body="1회 1작품, 총 10회 단기 과정입니다.&#10;도자기에 연필로 그림을 그리고 특수 물감으로 색칠하며, 10작품을 완성하면 수료증을 발급합니다. 완성작은 본인이 소장합니다.&#10;&#10;입학사정관제 포트폴리오 작성이 가능합니다 (예고 준비생, 미술대학 준비생, 아동·방과후 선생님).&#10;문의: 053-475-9898">
+          <span class="nr-main"><span class="nr-tag">교육</span><span class="nr-title">도자기페인팅 수료증 과정 안내 (단기완성 10회)</span></span>
+          <span class="nr-date">교육 자료</span><span class="nr-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="channels" aria-label="협회 온라인 채널">
+        <a class="channel" href="https://cafe.daum.net/paintingdeco" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h10M7 13h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>다음카페<small>paintingdeco</small></span>
+        </a>
+        <a class="channel" href="https://cafe.naver.com/gemma61" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17h-.0A2.5 2.5 0 0 1 4 14.5v-8Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>네이버 카페<small>gemma61</small></span>
+        </a>
+        <a class="channel" href="https://blog.naver.com/gemma6103" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>네이버 블로그<small>gemma6103</small></span>
+        </a>
+        <a class="channel" href="https://www.instagram.com/hyangwoo97/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></svg>
+          <span>인스타그램<small>@hyangwoo97</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 오시는 길 · 문의 -->
+  <section class="sec" id="visit" style="border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06 — 오시는 길 · 문의</span>
+        <h2>찾아오시는 길</h2>
+        <p class="sec-lead">협회 본부는 대구 남구 봉덕동, 그림그린도자기 공방에 있습니다. 전화나 네이버 카페로 편하게 문의해 주세요.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>한국도자기페인팅협회</h3>
+          <dl>
+            <div class="contact-line"><dt>주소</dt><dd>대구광역시 남구 중앙대로32길 100(봉덕동)<br>(그림그린도자기)</dd></div>
+            <div class="contact-line"><dt>전화</dt><dd><a href="tel:0534759898">053-475-9898</a></dd></div>
+            <div class="contact-line"><dt>상담 시간</dt><dd>월·화·목·금 오전 10시~오후 5시<br><span style="color:#C9BFAF;font-size:.86rem">단체체험은 시간 조절 가능</span></dd></div>
+            <div class="contact-line"><dt>대표</dt><dd>김인숙</dd></div>
+          </dl>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:0534759898">전화 걸기</a>
+            <a class="btn btn-ghost" href="https://cafe.naver.com/gemma61" target="_blank" rel="noopener">네이버 카페로 문의</a>
+          </div>
+          <p class="qr-note">수강·자격증·단체체험·작품 문의는 전화(053-475-9898)나 네이버 카페로 남겨 주시면 협회 담당이 확인합니다.</p>
+        </div>
+
+        <div class="visit-note">
+          <h3>이용 안내</h3>
+          <ul>
+            <li><b>위치</b><span>남구청 부근, 중앙대로32길 100 (봉덕동)</span></li>
+            <li><b>수강</b><span>월·화·목·금 오전 10시~오후 5시 (예약제)</span></li>
+            <li><b>단체체험</b><span>1~40명 공방 체험, 전국 출강, 비대면 키트</span></li>
+            <li><b>공공기관</b><span>견적서·사업자등록증·세금계산서 발부</span></li>
+            <li><b>주차</b><span>주차·대중교통 안내는 협회로 문의</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="f-brand">한국도자기페인팅협회</p>
+    <div class="f-row">
+      <span>© 한국도자기페인팅협회</span>
+      <span>고유번호 228-80-02438</span>
+      <span>대표 김인숙</span>
+      <span>대구광역시 남구 중앙대로32길 100(봉덕동)</span>
+      <span>T. 053-475-9898</span>
+    </div>
+    <p style="margin-top:.6rem">2010년 창립 · 흙 위에 마음을 굽다</p>
+  </div>
+</footer>
+
+<!-- 전시 사진 확대 모달 -->
+<div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-panel" role="document">
+    <button type="button" class="modal-close" data-close aria-label="닫기">✕</button>
+    <div class="m-body">
+      <div class="m-fig"><img id="gmImg" alt=""></div>
+      <span class="m-cat" id="gmCat">정기전</span>
+      <h3 class="m-title" id="gmTitle">&nbsp;</h3>
+      <p class="m-meta" id="gmMeta"></p>
+      <p class="m-desc" id="gmDesc"></p>
+      <a class="m-link" id="gmLink" href="#" target="_blank" rel="noopener">다음카페 원본 글 보기 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- 공지 모달 -->
+<div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="nmTitle" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-panel" role="document">
+    <button type="button" class="modal-close" data-close aria-label="닫기">✕</button>
+    <div class="m-body">
+      <span class="m-cat" id="nmTag" style="background:var(--celadon)">공지</span>
+      <h3 class="m-title" id="nmTitle">&nbsp;</h3>
+      <p class="m-meta" id="nmDate"></p>
+      <p class="m-notice-text" id="nmBody"></p>
+      <a class="m-link" id="nmLink" href="#" target="_blank" rel="noopener">다음카페 원본 글 보기 ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 전시 필터 ── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.g-card'));
+  var countEl = document.getElementById('galleryCount');
+
+  function applyFilter(f){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (f === 'all') || (c.dataset.cat === f);
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    countEl.textContent = shown + '점의 전시 기록';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter(chip.dataset.filter);
+    });
+  });
+
+  /* ── 모달 공통 ── */
+  var lastFocus = null;
+  function openModal(modal){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeModal(modal){
+    modal.classList.remove('open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  var modals = Array.prototype.slice.call(document.querySelectorAll('.modal'));
+  modals.forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target.closest('[data-close]')) closeModal(m);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      modals.forEach(function(m){ if(!m.hidden) closeModal(m); });
+    }
+  });
+
+  /* ── 전시 확대 ── */
+  var gModal = document.getElementById('galleryModal');
+  var gmImg = document.getElementById('gmImg');
+  var gmCat = document.getElementById('gmCat');
+  var gmTitle = document.getElementById('gmTitle');
+  var gmMeta = document.getElementById('gmMeta');
+  var gmDesc = document.getElementById('gmDesc');
+  var gLink = document.getElementById('gmLink');
+
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var d = card.dataset;
+      gmImg.src = d.img;
+      gmImg.alt = d.title;
+      gmCat.textContent = d.cat;
+      gmCat.className = 'm-cat c-' + d.cat;
+      gmCat.style.background = '';
+      gmTitle.textContent = d.title;
+      gmMeta.textContent = d.meta;
+      gmDesc.textContent = d.desc;
+      gLink.href = d.link;
+      openModal(gModal);
+    });
+  });
+
+  /* ── 공지 모달 ── */
+  var nModal = document.getElementById('noticeModal');
+  var nmTag = document.getElementById('nmTag');
+  var nmTitle = document.getElementById('nmTitle');
+  var nmDate = document.getElementById('nmDate');
+  var nmBody = document.getElementById('nmBody');
+  var nLink = document.getElementById('nmLink');
+
+  Array.prototype.slice.call(document.querySelectorAll('.notice-row')).forEach(function(row){
+    row.addEventListener('click', function(){
+      var d = row.dataset;
+      nmTag.textContent = d.tag;
+      nmTitle.textContent = d.title;
+      nmDate.textContent = d.date;
+      nmBody.textContent = d.body;
+      nLink.href = d.link;
+      openModal(nModal);
+    });
+  });
+
+  /* ── 스크롤 등장 ── */
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+    document.querySelectorAll('.sec-head, .g-card, .tl li, .cert-card, .member-card, .exp-photos, .notice-row').forEach(function(el){
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
